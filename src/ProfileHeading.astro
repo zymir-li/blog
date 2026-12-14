@@ -1,0 +1,22 @@
+---
+import { base } from "./posts";
+import Github from "./icons/github.svg";
+import Mail from "./icons/mail.svg";
+import Wordmark from "./Wordmark.astro";
+---
+
+<header>
+  <h1>
+    <a href={base}>
+      <Wordmark />
+    </a>
+  </h1>
+  <div class="socials">
+    <a href="https://github.com/zymir-li" aria-label="GitHub" title="GitHub">
+      <Github aria-hidden="true" />
+    </a>
+    <a href="mailto:amormz@foxmail.com" aria-label="电子邮箱" title="电子邮箱">
+      <Mail aria-hidden="true" />
+    </a>
+  </div>
+</header>

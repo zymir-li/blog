@@ -1,8 +1,4 @@
-# Ignore Astro files
-*.astro
-
-# Ignore node_modules directory
+.git/
+.astro/
 node_modules/
-
-# Ignore build output
 dist/

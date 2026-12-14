@@ -1,0 +1,135 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import { base } from "./posts";
+import "@fontsource-variable/noto-serif-sc";
+import "./style.css";
+import ProfileHeading from "./ProfileHeading.astro";
+type Post = CollectionEntry<"posts">;
+interface Props {
+  posts?: Post[];
+  post?: Post;
+}
+const { post, posts = [] } = Astro.props;
+const rendered = post ? await render(post) : undefined;
+const Content = rendered?.Content;
+const headings =
+  rendered?.headings.filter(
+    h => h.depth >= 2 && h.depth <= 4 && h.slug !== "footnote-label"
+  ) ?? [];
+const siteTitle = "zymir's blog";
+const title = post?.data.title ?? siteTitle;
+const months = Object.entries(
+  Object.groupBy(posts, p => p.data.date.toISOString().slice(0, 7))
+);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href={base + "blank.png"} />
+    <meta name="theme-color" content="#fdfbf8" />
+    {
+      Astro.site && (
+        <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+      )
+    }
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{post ? title + " – " + siteTitle : siteTitle}</title>
+  </head>
+  <body class:list={{ article: !!post }}>
+    {
+      post && (
+        <aside class="reading">
+          <a class="back" href={base}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M10 3 5 8l5 5" />
+            </svg>
+            全部文章
+          </a>
+          {headings.length > 0 && (
+            <details>
+              <summary>
+                目录
+                <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m3 6 5 5 5-5" />
+                </svg>
+              </summary>
+              <nav aria-label="本文目录">
+                {headings.map(h => (
+                  <a href={"#" + h.slug} data-depth={h.depth}>
+                    {h.text}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          )}
+        </aside>
+      )
+    }
+    <main id="main" class:list={{ profile: !post }}>
+      {
+        post ? (
+          <h1>
+            <a href={base} title="返回全部文章">
+              {title}
+            </a>
+          </h1>
+        ) : (
+          <ProfileHeading />
+        )
+      }
+
+      {
+        Content ? (
+          <Content />
+        ) : (
+          <p class="bio" lang="en">
+            A software developer, still learning the craft.
+          </p>
+        )
+      }
+      {
+        post && (
+          <footer class="published">
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>
+              {post.data.date.toLocaleDateString("zh-CN", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                timeZone: "UTC",
+              })}
+            </time>
+          </footer>
+        )
+      }
+    </main>
+    {
+      !post && months.length > 0 && (
+        <nav class="archive" aria-label="文章归档">
+          {months.map(([key, items]) => {
+            const month = new Date(key + "-01").toLocaleDateString("zh-CN", {
+              year: "numeric",
+              month: "long",
+              timeZone: "UTC",
+            });
+            return (
+              <section>
+                <h2>{month}</h2>
+                {items?.map(({ id, data }) => (
+                  <a href={base + "thoughts/" + id + "/"}>
+                    <span>{data.title}</span>
+                    <time datetime={data.date.toISOString().slice(0, 10)}>
+                      {data.date.getUTCDate()} 日
+                    </time>
+                  </a>
+                ))}
+              </section>
+            );
+          })}
+        </nav>
+      )
+    }
+    <slot name="tools" />
+  </body>
+</html>

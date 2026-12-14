@@ -1,0 +1,20 @@
+---
+import "katex/dist/katex.min.css";
+import Page from "../../Page.astro";
+import { published } from "../../posts";
+export async function getStaticPaths() {
+  const posts = await published();
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+---
+
+<Page {...Astro.props}>
+  <Fragment slot="tools">
+    <script>
+      import "../../reading";
+    </script>
+  </Fragment>
+</Page>

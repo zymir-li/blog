@@ -1,36 +1,15 @@
-# Zymir's Blog
+# Zymir
 
-A personal blog and library built with Astro and AstroPaper.
+A static Astro blog. Run `pnpm install`, then `pnpm exec astro dev --background`. Build with `pnpm build`.
 
-## Local development
+Add Markdown files under `src/content/posts/` with frontmatter like this.
 
-```sh
-pnpm install
-pnpm dev
+```yaml
+---
+title: A short note
+date: 2026-12-13
+draft: true
+---
 ```
 
-The site runs at `http://localhost:4321` by default.
-
-## Content
-
-- Posts: `src/content/posts/`
-- Library: `src/content/library/`
-- Library covers: `src/assets/library/`
-
-Posts and library entries are also available inside the Obsidian vault through
-the `70_Blog` links. The files in this repository are the canonical public
-copies.
-
-## Build
-
-```sh
-pnpm build
-```
-
-The production site is generated in `dist/`. Pushes to `main` are deployed to
-GitHub Pages by the workflow in `.github/workflows/deploy.yml`.
-
-## Theme
-
-Based on [AstroPaper](https://github.com/satnaing/astro-paper), licensed under
-the MIT License.
+Remove the draft flag to publish. The homepage shows a bio and a monthly archive. Each post also gets a permanent URL under `/thoughts/`. Dates use UTC. Set SITE_URL and BASE_PATH for deployment.
