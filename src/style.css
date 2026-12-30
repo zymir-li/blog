@@ -4,7 +4,7 @@
 }
 html {
   --rule: #e6dfda;
-  --paper: #fdfbf8;
+  --paper: #fdfcfb;
   --ink: #302c2a;
   --muted: #736b66;
   --accent: #76536b;
@@ -21,7 +21,6 @@ html {
     serif;
   color: var(--ink);
   background: var(--paper);
-  -webkit-font-smoothing: antialiased;
 }
 body {
   padding: clamp(3rlh, 13vh, 4.5rlh) 1rlh 3rlh;
@@ -40,12 +39,12 @@ a {
 ::selection {
   background: var(--wash);
 }
-:is(p, li) a {
+main :is(p, li) a {
   background: linear-gradient(90deg, var(--wash), var(--highlight)) left
     bottom/300% 40% no-repeat;
   transition: background-position 0.15s ease-out;
 }
-:is(p, li) a:hover {
+main :is(p, li) a:hover {
   background-position: right bottom;
 }
 h1 {
@@ -73,23 +72,18 @@ video {
 .archive {
   margin-block: 3rlh 1rlh;
 }
-
-.archive h2 {
-  text-align: center;
-  font:
-    600 max(16px, 1rem)/1.7 "Iowan Old Style",
-    "Noto Serif SC Variable",
-    serif;
-  margin-bottom: 0.8em;
+.archive ul {
+  list-style: none;
+  padding: 0;
 }
-.archive section + section {
-  margin-top: 1.35rlh;
+.archive li + li {
+  margin-top: 0.25rlh;
 }
 .archive a {
   display: flex;
   align-items: baseline;
-  gap: 0.25rlh;
-  padding-block: 3px;
+  gap: 0.45rlh;
+  padding-block: 5px;
   transition: color 0.16s ease;
 }
 .archive a span {
@@ -102,16 +96,27 @@ video {
   flex: 1;
   min-width: 0.65rlh;
   border-top: 1px dotted;
-  opacity: 0.2;
+  opacity: 0.18;
+  transition: opacity 0.16s ease;
 }
 .archive time {
   white-space: nowrap;
   flex: none;
   color: var(--accent);
+  font-size: max(13px, 0.84rem);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
   order: 2;
+  transition: opacity 0.16s ease;
 }
 .archive a:hover {
   color: var(--accent);
+}
+.archive a:hover::before {
+  opacity: 0.34;
+}
+.archive a:hover time {
+  opacity: 1;
 }
 main :is(ol, ul) {
   padding-inline-start: 2ch;
@@ -120,7 +125,7 @@ main ul {
   list-style: circle;
 }
 li::marker {
-  color: #888;
+  color: #6e6661;
 }
 main pre {
   border: 1px solid var(--rule);
@@ -175,18 +180,18 @@ body:has(.profile) {
   color: var(--accent);
 }
 .profile + .archive {
-  margin-top: 2rlh;
+  margin-top: 2.2rlh;
 }
 /* Long-form reading */
 
 .article {
-  --measure: clamp(640px, 48vw, 710px);
+  --measure: clamp(720px, 58vw, 820px);
   --serif:
     "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif SC Variable",
     "Songti SC", serif;
   padding: clamp(26px, 6vh, 72px) clamp(20px, 5vw, 44px) 72px;
-  font: 400 clamp(16px, 1.18vw, 18px)/1.9 var(--serif);
-  color: #393533;
+  font: 400 clamp(16.5px, 1.2vw, 18.5px)/1.88 var(--serif);
+  color: #24201e;
   line-break: strict;
 }
 .article main {
@@ -210,7 +215,7 @@ body:has(.profile) {
   margin-top: 1.9em;
 }
 .article main :is(p, ul, ol):not(:last-child) {
-  margin-bottom: 0.72em;
+  margin-bottom: 0.85em;
 }
 .article
   main
@@ -225,7 +230,7 @@ body:has(.profile) {
   color: var(--accent);
 }
 .article main blockquote {
-  color: var(--muted);
+  color: #504945;
   margin: 1.4em 1.5em;
   padding: 0 0 0 1em;
   border-left: 1px solid var(--highlight);
@@ -515,16 +520,15 @@ main :is(h2, h3, h4, [id]) {
     line-height: 1.6;
     padding-block: 7px;
   }
-
-  .archive h2 {
-    margin-bottom: 0.65em;
+  .archive li + li {
+    margin-top: 0.18rlh;
   }
   body:has(.profile) {
     padding-top: clamp(54px, 10svh, 92px);
     padding-inline: clamp(18px, 5.2vw, 26px);
   }
   .profile + .archive {
-    margin-top: 1.75rlh;
+    margin-top: 1.9rlh;
   }
   .profile header {
     margin-bottom: 0.28rlh;
@@ -602,8 +606,10 @@ main :is(h2, h3, h4, [id]) {
 }
 @media (prefers-reduced-motion: reduce) {
   .archive a,
+  .archive a::before,
+  .archive time,
   .socials a,
-  :is(p, li) a {
+  main :is(p, li) a {
     transition: none;
   }
 }
